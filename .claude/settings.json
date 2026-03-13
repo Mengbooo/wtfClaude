@@ -1,0 +1,60 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git status)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git branch*)",
+      "Bash(npm run *)",
+      "Bash(pnpm run *)",
+      "Bash(yarn run *)",
+      "Bash(node *)",
+      "Bash(python *)",
+      "Bash(ls *)",
+      "Bash(pwd)"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(git push --force*)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean -f*)",
+      "Bash(DROP *)",
+      "Bash(DELETE FROM *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "File path: $TOOL_INPUT.file_path. Check: 1) Is this a sensitive file (.env, .env.*, credentials*, secrets*, *.pem, *.key)? 2) Does the path contain '..' traversal? If any check fails, return 'deny' with reason. Otherwise return 'approve'."
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "File path: $TOOL_INPUT.file_path. Check the file extension and suggest the appropriate lint/format command if applicable: .js/.ts/.jsx/.tsx → eslint + prettier; .py → ruff or black; .json → validate JSON syntax; .md → no action. If a lint/format tool is likely available in the project, output a brief suggestion to the user. Do not run the command automatically."
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Review the conversation. If code files were modified (Write/Edit tools were used) AND the task appears incomplete or was interrupted, gently remind the user: 'Run /handoff to save your progress before ending the session.' Otherwise stay silent."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+# 敏感信息
+.env
+.env.*
+*.local
+
+# 包含 env/token 的本地配置
+settings.local.json
+.claude/settings.local.json
+
+# IDE第三方
+.trae/
+.qoder/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 编辑器
+.vscode/
+.idea/
+
+# 第三方 skills（通过 npx skills add 安装，不提交）
+.agents/
+.agent/
+skills-lock.json
+.claude/skills/health
