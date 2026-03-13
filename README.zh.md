@@ -67,14 +67,14 @@ wtfClaude/
 
 macOS / Linux：
 ```bash
-git clone https://github.com/YOUR_USERNAME/wtfClaude
+git clone https://github.com/Mengbooo/wtfClaude
 cd wtfClaude
 bash install.sh
 ```
 
 Windows（PowerShell）：
 ```powershell
-git clone https://github.com/YOUR_USERNAME/wtfClaude
+git clone https://github.com/Mengbooo/wtfClaude
 cd wtfClaude
 .\install.ps1
 ```
